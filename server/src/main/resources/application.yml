@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: digital-rights-platform
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:drp}?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASS:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.qukuailian.drp.modules
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: assign_id # 雪花ID
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT 配置
+jwt:
+  secret: dGhpcy1pcy1hLXZlcnktc2VjcmV0LWtleS1mb3ItZGlnaXRhbC1yaWdodHMtcGxhdGZvcm0tMjAyNjAyMjE= # Base64 encoded secret
+  expiration: 86400 # 24h
+
+# 文件上传配置
+file:
+  upload-path: ./uploads
+  max-size: 50MB
+
+# 链配置
+blockchain:
+  ethereum:
+    rpc-url: https://goerli.infura.io/v3/your-api-key
+    contract-address: 0x0000000000000000000000000000000000000000
+    private-key: your-private-key
+  # 模拟区块链浏览器前端地址（确权上链后跳转查看交易）
+  # 开发环境：http://localhost:5173 (Vite dev server)
+  # 生产环境：通过环境变量 EXPLORER_BASE_URL 配置，如 http://localhost:3000 或 https://your-domain.com
+  explorer-base-url: ${EXPLORER_BASE_URL:http://localhost:3000}

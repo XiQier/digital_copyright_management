@@ -1,0 +1,27 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - img [ref=e7]
+    - heading "数字版权平台" [level=1] [ref=e9]
+    - paragraph [ref=e10]: IP Rights Hub — 区块链确权存证
+  - generic [ref=e11]:
+    - heading "用户登录" [level=2] [ref=e12]
+    - generic [ref=e13]:
+      - paragraph [ref=e14]: 快速演示登录
+      - generic [ref=e15]:
+        - button "用户" [ref=e16]
+        - button "管理员" [ref=e17]
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]: 用户名
+        - textbox "请输入用户名" [ref=e21]: creator_1
+      - generic [ref=e22]:
+        - generic [ref=e23]: 密码
+        - generic [ref=e24]:
+          - textbox "请输入密码" [ref=e25]: "12345678"
+          - button [ref=e26]:
+            - img [ref=e27]
+      - button "登录" [ref=e30]
+    - paragraph [ref=e31]:
+      - text: 还没有账号？
+      - link "立即注册" [ref=e32] [cursor=pointer]:
+        - /url: /register
